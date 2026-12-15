@@ -51,6 +51,9 @@ button:disabled {
 header {
   border-bottom: 1px solid var(--color-line);
 }
+body {
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
 nav,
 main {
   width: min(100% - 36px, 990px);

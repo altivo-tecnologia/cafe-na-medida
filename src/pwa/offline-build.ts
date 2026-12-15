@@ -10,7 +10,11 @@ export async function buildOffline({ dir }: { dir: URL }) {
   const worker = ts.transpile(source, { target: ts.ScriptTarget.ES2022 });
   const hash = createHash('sha256').update(worker);
   const files = (await readdir(root, { recursive: true }))
-    .filter((file) => /\.(html|css|js|woff2|png|svg|webmanifest)$/.test(file) && file !== 'sw.js')
+    .filter(
+      (file) =>
+        /\.(html|css|js|woff2|png|svg|webmanifest)$/.test(file) &&
+        !['sw.js', 'og-cafe.png'].includes(file),
+    )
     .sort();
   const assets = [];
   for (const file of files) {

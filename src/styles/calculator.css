@@ -3,6 +3,7 @@ header {
   --awning: clamp(23px, 3vw, 36px);
   --clearance: 9px;
   border: 0;
+  border-top: env(safe-area-inset-top, 0px) solid var(--color-sign);
 }
 header::before {
   content: '';

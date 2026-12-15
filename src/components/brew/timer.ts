@@ -1,4 +1,4 @@
-import { enableAudio, tone } from './audio';
+import { enableAudio, stopAudio, tone } from './audio';
 import { message, scaleWeight, setAction, moveHand, drawDial } from './display';
 import { createBarista } from './barista';
 import { type Phase, batchSize, clock, schedule } from '../../utils/brew';
@@ -34,13 +34,15 @@ async function keepAwake() {
     /* O cronômetro continua mesmo sem permissão para manter a tela ativa. */
   }
 }
-function stop() {
+function stop(finished = false) {
+  stopAudio(finished);
   clearInterval(interval);
   lock?.release().catch(() => {});
   lock = null;
 }
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && state === 'running') {
+    enableAudio();
     tick();
     keepAwake();
   }
@@ -73,8 +75,7 @@ function finish() {
   state = 'finished';
   if (endDialog.open) endDialog.close('back');
   pourSelect.disabled = true;
-  stop();
-  tone(false);
+  stop(true);
   el('stage').dataset.kind = 'drain';
   moveBarista(false);
   dialog.style.setProperty('--done', String(phases.length / 2));
@@ -163,8 +164,9 @@ pourSelect.addEventListener('change', () => {
 });
 
 function resume() {
+  const starting = state === 'ready';
   state = 'running';
-  enableAudio();
+  enableAudio(starting);
   keepAwake();
   origin = performance.now() - elapsed * 1000;
   setAction(restart, 'restart');
