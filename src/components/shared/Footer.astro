@@ -1,0 +1,41 @@
+<footer>
+  <span
+    >Desenvolvido por <a
+      href="https://github.com/rfduart3"
+      target="_blank"
+      rel="noopener noreferrer">rfduart3</a
+    ></span
+  >
+  <span aria-hidden="true">·</span>
+  <a href="https://altivo.net.br/" target="_blank" rel="noopener noreferrer">altivo tecnologia</a>
+</footer>
+<style>
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px max(16px, env(safe-area-inset-bottom));
+    color: var(--color-caption);
+    font-size: 13px;
+  }
+  @media (max-width: 360px) {
+    footer {
+      gap: 5px;
+      font-size: 12px;
+      padding-inline: 8px;
+    }
+  }
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 750;
+    text-underline-offset: 3px;
+  }
+  footer a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+</style>

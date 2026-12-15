@@ -1,0 +1,101 @@
+<svg
+  aria-hidden="true"
+  width="400"
+  height="80"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 400 80"
+>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .steam path {
+        stroke-dasharray: 8 16;
+        animation: evaporate 2.7s linear infinite;
+      }
+      .steam path:nth-child(2) {
+        animation-delay: -0.9s;
+      }
+      .steam path:nth-child(3) {
+        animation-delay: -1.8s;
+      }
+      @keyframes evaporate {
+        from {
+          stroke-dashoffset: 8;
+        }
+        to {
+          stroke-dashoffset: -16;
+        }
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="steam-fade" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="white" offset="0" stop-opacity="0"></stop>
+      <stop stop-color="white" offset=".22"></stop>
+      <stop stop-color="white" offset=".5"></stop>
+      <stop stop-color="white" offset="1" stop-opacity="0"></stop>
+    </linearGradient>
+    <mask id="steam-zone" maskUnits="userSpaceOnUse" x="42" y="16" width="26" height="16">
+      <rect x="42" y="16" width="26" height="16" fill="url(#steam-fade)"></rect>
+    </mask>
+    <g id="pin" stroke="#542810" stroke-width="2">
+      <circle r="5" fill="#f2a238"></circle>
+      <path d="M-2 0q0-2 2-2" fill="none" stroke="#fff4bc" stroke-linecap="round"></path>
+    </g>
+  </defs>
+  <!-- Borda de madeira e friso interno -->
+  <rect
+    x="1.5"
+    y="5"
+    width="397"
+    height="73"
+    rx="25"
+    fill="#743312"
+    stroke="#492615"
+    stroke-width="3"></rect>
+  <rect
+    x="1.5"
+    y="1.5"
+    width="397"
+    height="71"
+    rx="24"
+    fill="#d58239"
+    stroke="#492615"
+    stroke-width="3"></rect>
+  <path
+    d="M8 24Q10 7 28 7H372Q389 7 392 24"
+    fill="none"
+    stroke="#ffc977"
+    stroke-width="5"
+    stroke-linecap="round"></path>
+  <rect
+    x="10"
+    y="10"
+    width="380"
+    height="54"
+    rx="17"
+    fill="#91461e"
+    stroke="#683413"
+    stroke-width="2.5"></rect>
+  <path d="M14 28Q14 14 29 14H371Q386 14 386 28" fill="none" stroke="#ab5727" stroke-width="3"
+  ></path>
+  <use href="#pin" x="22" y="37"></use>
+  <use href="#pin" x="378" y="37"></use>
+  <!-- Porcelana esmaltada -->
+  <g stroke="#492615" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M67 33Q83 28 80 38Q79 46 66 45" fill="none" stroke-width="7"></path>
+    <path d="M67 33Q83 28 80 38Q79 46 66 45" fill="none" stroke="#25b3a1" stroke-width="3"></path>
+    <path d="M34 51Q56 49 78 51Q75 57 56 57T34 51Z" fill="#ffcb5e"></path>
+    <path d="M37 31Q38 52 55 52T73 31Z" fill="#25b3a1"></path>
+    <path d="M66 36Q65 47 50 49Q66 54 71 35" fill="#0e8278" stroke="none"></path>
+    <ellipse cx="55" cy="31" rx="18" ry="4.5" fill="#fff5ce"></ellipse>
+    <ellipse cx="55" cy="32" rx="14" ry="2.5" fill="#542810" stroke="none"></ellipse>
+    <g fill="none" stroke="#fff6d7">
+      <path d="M44 39l2 4"></path>
+      <g class="steam" mask="url(#steam-zone)" stroke-width="2.2">
+        <path pathLength="16" d="M49 32C52 26 44 25 48 20Q50 18 48 16"></path>
+        <path pathLength="16" d="M55 32C51 27 59 25 55 20Q53 18 55 16"></path>
+        <path pathLength="16" d="M61 32C64 27 57 25 62 20Q64 18 62 16"></path>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,225 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import References from '../../components/guides/References.astro';
+import '../../styles/guides.css';
+import GuideArt from '../../components/guides/GuideArt.astro';
+import { schedule, clock } from '../../utils/brew';
+import Chevron from '../../components/shared/Chevron.astro';
+import { type Method, methods, dose, format, mokaSizes, mokaSize } from '../../utils/coffee';
+export function getStaticPaths() {
+  return methods.map((method) => ({
+    params: { slug: method.slug },
+    props: { method },
+  }));
+}
+interface Props {
+  method: Method;
+}
+const { method: m } = Astro.props;
+const moka = m.slug === 'moka';
+const base = import.meta.env.BASE_URL;
+const example = mokaSize(3);
+const pours = moka ? [] : schedule(m.slug, 300, m.ratio).filter((phase) => phase.kind === 'pour');
+const facts = [
+  ...(moka
+    ? [
+        ['Moka Express', example.cups + ' xícaras'],
+        ['Reservatório', example.water + ' ml'],
+        ['Café', example.min + ' a ' + example.max + ' g'],
+      ]
+    : [
+        ['Água', '300 ml'],
+        ['Café', dose(300, m.ratio) + ' g'],
+        ['Proporção', '1:' + format(m.ratio)],
+      ]),
+  ['Moagem', m.grind],
+  [moka ? 'Aquecimento' : 'Tempo', m.time],
+];
+const sections = [
+  ['preparo', 'Passo a passo'],
+  [moka ? 'tamanhos' : 'despejos', moka ? 'Tamanhos da Moka' : 'Ritmo dos despejos'],
+  ['moagem', 'Ajuste da moagem'],
+  ...(moka ? [['diluicao', 'Como suavizar o café']] : []),
+  ['referencias', 'Referências'],
+];
+const stepTitles = moka
+  ? ['Encha o reservatório', 'Nivele o café', 'Leve ao fogo']
+  : ['Prepare o filtro', 'Hidrate o café', 'Complete os despejos'];
+---
+
+<Layout title={m.title + ' - proporção, moagem e preparo'} description={m.intro}>
+  <div class="journal">
+    <div class="guide-menu">
+      <a class="return" href={base + '#guias'}>
+        <Chevron back /> Guias de preparo
+      </a>
+      <div class="tabs" role="navigation" aria-label="Guias por método">
+        {
+          methods.map((item) => (
+            <a
+              href={base + 'guias/' + item.slug + '/'}
+              aria-current={item.slug === m.slug ? 'page' : undefined}
+            >
+              {item.name}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <div class="columns">
+      <div class="intro">
+        <div class="headline">
+          <div>
+            <span class="edition">
+              Caderno de receitas · Nº&nbsp;0
+              {methods.findIndex((item) => item.slug === m.slug) + 1}
+            </span>
+            <h1>{m.title}</h1>
+          </div>
+          <GuideArt method={m.slug} />
+        </div>
+        <p>{m.intro}</p>
+      </div>
+      <aside class="support" aria-label="Resumo da receita e navegação">
+        <section class="recipe">
+          <h2>Ficha da receita</h2>
+          <dl>
+            {
+              facts.map(([label, value]) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <a class="action" href={base + '?metodo=' + m.slug}>
+            {moka ? 'Ajustar Moka' : 'Calcular dose'}
+            <Chevron />
+          </a>
+        </section>
+        <section class="index">
+          <h2>Neste guia</h2>
+          <ol>
+            {
+              sections.map(([id, label]) => (
+                <li>
+                  <a href={'#' + id}>{label}</a>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+      </aside>
+      <article class="post" aria-label={m.title}>
+        <h2 id="preparo">Passo a passo</h2>
+        <ol class="steps">
+          {
+            m.steps.map((step: string, i: number) => (
+              <li>
+                <h3>{stepTitles[i]}</h3>
+                <p>{step}</p>
+              </li>
+            ))
+          }
+        </ol>
+        {
+          moka ? (
+            <>
+              <h2 id="tamanhos">Tamanhos da Moka</h2>
+              <p>
+                Confira a capacidade da sua Moka Express. A faixa de café varia com o grão e a
+                moagem. Para medir a dose, zere a balança com o cesto vazio e pese o cesto cheio e
+                nivelado.
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Xícaras</th>
+                    <th scope="col">Água</th>
+                    <th scope="col">Café</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {mokaSizes.map((size) => (
+                    <tr>
+                      <th scope="row">{size.cups}</th>
+                      <td>{size.water} ml</td>
+                      <td>
+                        {size.min} a {size.max} g
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p class="note">
+                Os volumes seguem o manual da Bialetti Moka Express. Mantenha a água abaixo da
+                válvula.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2 id="despejos">Ritmo dos despejos</h2>
+              <p>
+                A receita padrão usa {pours.length} despejos para 300 ml de água. No preparo guiado,
+                você pode escolher de 3 a 5. Zere a balança uma vez e inicie o cronômetro ao molhar
+                o pó. A última coluna mostra o peso acumulado.
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Início</th>
+                    <th scope="col">Adicionar</th>
+                    <th scope="col">Balança</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pours.map((p) => (
+                    <tr>
+                      <th scope="row">{clock(p.start)}</th>
+                      <td>{p.amount} ml</td>
+                      <td>{p.target} g</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p class="note">
+                O preparo guiado estima um fluxo de 5 ml por segundo e divide volumes acima de 500
+                ml em lotes. Se o filtro encher, espere a água baixar.
+              </p>
+            </>
+          )
+        }
+        <h2 id="moagem">Moagem {m.grind.toLowerCase()}</h2>
+        <p>
+          No <b>iCoffee C3</b>, experimente <b>{m.clicks} cliques</b> a partir do zero. Com o moedor vazio,
+          feche o ajuste suavemente até sentir resistência, sem forçar. Conte os cliques ao abrir.
+        </p>
+        <p>{m.tip}</p>
+        {
+          moka && (
+            <>
+              <h2 id="diluicao">Como suavizar o café</h2>
+              <p>
+                Mantenha a dose de café e a água do reservatório. Depois de extrair, complete com
+                água quente até atingir o volume desejado e só então divida a bebida entre as
+                xícaras.
+              </p>
+              <p>
+                Se a Moka render 270 ml e você quiser 400 ml, acrescente 130 ml de água quente. Use
+                o volume que realmente saiu da cafeteira.
+              </p>
+            </>
+          )
+        }
+        <References method={m} />
+        <div class="post-end">
+          <a href={base + '?metodo=' + m.slug}>
+            <Chevron back /> Calculadora
+          </a>
+          <a href="#preparo">Voltar ao preparo <Chevron up /></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</Layout>

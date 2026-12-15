@@ -1,0 +1,19 @@
+---
+import { chevrons } from './chevrons';
+const { back = false, up = false } = Astro.props;
+---
+
+<svg
+  class="chevron"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d={up ? chevrons.up : back ? chevrons.left : chevrons.right}></path>
+</svg>

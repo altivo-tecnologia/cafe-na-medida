@@ -1,0 +1,23 @@
+---
+import Chevron from './Chevron.astro';
+interface Props {
+  id: string;
+  label?: string;
+  options: { value: number; text: string }[];
+  selected?: number;
+}
+const { id, label, options, selected } = Astro.props;
+---
+
+<div class="size-select">
+  <select id={id} aria-label={label}>
+    {
+      options.map(({ value, text }) => (
+        <option value={value} selected={value === selected}>
+          {text}
+        </option>
+      ))
+    }
+  </select>
+  <Chevron />
+</div>

@@ -1,0 +1,110 @@
+---
+const { method } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 200 176"
+  width="200"
+  height="176"
+  aria-hidden="true"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  stroke-width="2"
+>
+  {
+    method === 'moka' ? (
+      <g stroke="#47413e">
+        <ellipse cx="96" cy="162" rx="48" ry="5" fill="#523114" opacity=".14" stroke="none" />
+        <path
+          fill="#302c2b"
+          d="M127 33Q150 28 159 40Q169 49 165 59Q156 86 143 100L136 92Q143 92 145 80L152 56Q153 43 143 49L126 58Z"
+        />
+        <path fill="#b8b8b6" d="M53 40L40 45Q46 46 50 55L63 78L69 40Z" />
+        <path fill="#dddcd8" d="M66 85H128V101L125 105V111H69V105L66 102Z" />
+        <path fill="#fff" stroke="none" d="M76 89H86V103H76Z" />
+        <path fill="#858585" d="M68 103Q97 107 126 103V110H68Z" />
+        <path fill="#b1b2b2" d="M66 110Q97 115 128 110L135 157Q127 165 97 164Q68 165 59 157Z" />
+        <path fill="#e0dfdb" stroke="none" d="M67 111L84 113L81 161Q68 162 60 156Z" />
+        <path fill="#fffefa" stroke="none" d="M84 113H110L113 161Q97 165 81 161Z" />
+        <circle cx="74" cy="120" r="4.6" fill="#bca47a" />
+        <circle cx="73" cy="120" r="1.8" fill="#47413e" stroke="none" />
+        <path fill="#babbbd" d="M58 40H136L130 86Q97 92 64 86Z" />
+        <path fill="#e6e5e1" stroke="none" d="M59 41H81L84 87L65 85Z" />
+        <path fill="#fffefa" stroke="none" d="M81 41H113L110 87Q97 90 84 87Z" />
+        <path fill="#e3e2de" d="M48 40L93 27H102L136 37V40Z" />
+        <path fill="#fff" stroke="none" d="M71 39L94 28H101L113 39Z" />
+        <path fill="#302c2b" d="M92 28L88 11Q97 8 106 11L102 28Z" />
+        <path fill="#c5c5c4" d="M134 33H144V40Q143 46 135 43Z" />
+      </g>
+    ) : method === 'v60' ? (
+      <g stroke="#6e6660">
+        <defs>
+          <linearGradient id="ceramic">
+            <stop stop-color="#e3e1dc" />
+            <stop offset=".32" stop-color="#fff" />
+            <stop offset=".62" stop-color="#f4f3ef" />
+            <stop offset="1" stop-color="#aaa6a2" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="86" cy="156" rx="58" ry="5" fill="#523114" stroke="none" opacity=".13" />
+        <ellipse cx="86" cy="148" rx="36" ry="9" fill="#b2aeaa" />
+        <ellipse cx="86" cy="136" rx="65" ry="17" fill="url(#ceramic)" />
+        <path
+          fill="url(#ceramic)"
+          d="M151 34Q195 33 185 64Q178 80 120 97L125 87Q171 71 177 59Q183 40 146 44Z"
+        />
+        <path fill="url(#ceramic)" d="M12 31L61 125Q62 134 86 134T111 125L160 31Z" />
+        <ellipse cx="86" cy="31" rx="74" ry="16" fill="#fff" />
+        <ellipse
+          cx="86"
+          cy="31"
+          rx="70"
+          ry="13"
+          fill="url(#ceramic)"
+          transform="rotate(180 86 31)"
+          stroke="none"
+        />
+        <path
+          d="M24 27L35 38M36 24L51 41M50 22L66 43M66 20L81 44M83 19L96 44M101 20L110 43M118 21L124 42M134 23L136 40M147 26L146 37"
+          fill="none"
+          stroke="#aca9a4"
+          stroke-width="3"
+          opacity=".65"
+        />
+        <path
+          fill="none"
+          stroke="#b9b6af"
+          opacity=".42"
+          stroke-width="3"
+          d="M30 61Q86 81 143 60M43 85Q86 98 129 84M55 107Q86 116 117 106"
+        />
+      </g>
+    ) : (
+      <g stroke="#8b211e">
+        <defs>
+          <linearGradient id="plastic">
+            <stop stop-color="#dc201b" />
+            <stop offset=".25" stop-color="#ff4333" />
+            <stop offset=".65" stop-color="#ee241b" />
+            <stop offset="1" stop-color="#ad1617" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="116" cy="155" rx="59" ry="5" fill="#523114" stroke="none" opacity=".13" />
+        <path d="M53 28H26Q5 29 13 49Q27 69 74 96" fill="none" stroke-width="6" />
+        <path
+          d="M53 28H26Q5 29 13 49Q27 69 74 96"
+          fill="none"
+          stroke="#f73628"
+          stroke-width="3.5"
+        />
+        <path fill="#ba1614" d="M82 142H148V153Q115 159 82 153Z" />
+        <path fill="url(#plastic)" d="M47 139Q47 129 116 129T185 139V145Q116 153 47 145Z" />
+        <path fill="url(#plastic)" d="M46 26L78 133Q115 140 153 133L187 26Z" />
+        <path d="M55 33L83 126" stroke="#ff8971" stroke-width="4" opacity=".7" />
+        <ellipse cx="116.5" cy="26" rx="70.5" ry="8" fill="#ff5141" />
+        <ellipse cx="116.5" cy="26" rx="65" ry="5" fill="#9f1515" stroke="none" />
+        <path d="M52 140Q90 145 119 143" fill="none" stroke="#ff9180" />
+      </g>
+    )
+  }
+</svg>

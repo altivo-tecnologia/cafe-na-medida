@@ -1,0 +1,54 @@
+---
+import Footer from '../components/shared/Footer.astro';
+import Letreiro from '../components/shared/Letreiro.astro';
+import '@fontsource-variable/dm-sans/index.css';
+import '@fontsource-variable/baloo-2/index.css';
+import '../styles/global.css';
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Café na Medida</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fff0c9" />
+    <link rel="icon" type="image/svg+xml" href={base + 'cup.svg?v=4'} />
+    <link rel="apple-touch-icon" href={base + 'cup-180.png'} />
+    <link rel="manifest" href={base + 'manifest.webmanifest'} />
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    <meta property="og:title" content={title + ' | Café na Medida'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href={base}>
+          <Letreiro />
+          <span>Café na Medida</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+        navigator.serviceWorker
+          .register(import.meta.env.BASE_URL + 'sw.js')
+          .catch((error) => console.warn('Preparo offline indisponível.', error));
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  main {
+    padding-bottom: clamp(28px, 4vw, 44px);
+  }
+</style>

@@ -1,0 +1,72 @@
+/* O preparo ocupa a janela do celular. A confirmação continua compacta. */
+@media (max-width: 600px), (pointer: coarse) and (max-height: 540px) and (orientation: landscape) {
+  #brew[open] {
+    --inset: clamp(10px, 3.5vw, 18px);
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: max(8px, env(safe-area-inset-top)) max(var(--inset), env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom)) max(var(--inset), env(safe-area-inset-left));
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+  }
+  #brew #stage {
+    display: grid;
+    align-content: center;
+    align-content: safe center;
+    overflow-y: auto;
+    min-height: 0;
+    margin-bottom: 12px;
+  }
+  #brew .timer-display {
+    width: min(100%, clamp(140px, 100dvh - 426px, 40dvh), 360px);
+  }
+  @media (max-height: 650px) {
+    #brew .brew-settings {
+      margin: 4px 0 8px;
+    }
+    #brew #stage {
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    #brew #phase::after {
+      margin: 4px auto 6px;
+    }
+    #brew .dial-key {
+      margin: 3px auto 5px;
+    }
+  }
+  @media (orientation: landscape) and (min-width: 540px) {
+    #brew[open] {
+      grid-template-columns: minmax(255px, 2fr) minmax(0, 3fr);
+      grid-template-rows: auto 1fr auto auto;
+      column-gap: 14px;
+    }
+    #brew #stage {
+      grid-area: 1 / 2 / 5;
+      margin: 0;
+    }
+    #brew .timer-display {
+      width: min(100%, max(110px, 100dvh - 204px));
+    }
+    #brew .brew-head,
+    #brew .brew-settings,
+    #brew .controls {
+      align-self: center;
+    }
+    #brew .brew-settings {
+      font-size: 13px;
+    }
+    #brew .brew-settings strong,
+    #brew .size-select select {
+      font-size: 19px;
+    }
+  }
+}

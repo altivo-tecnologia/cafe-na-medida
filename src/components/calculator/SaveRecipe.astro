@@ -1,0 +1,67 @@
+<button
+  type="button"
+  class="card-action"
+  id="saveRecipe"
+  aria-label="Salvar receita"
+  title="Salvar receita"
+>
+  <svg
+    width="21"
+    height="21"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <g class="disk">
+      <path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+      <path d="M7 3v6h9V3M7 21v-8h10v8M13 5v2"></path>
+    </g>
+    <path class="check" d="m4 12 5 5 11-11" stroke-width="2.6"></path>
+  </svg>
+</button>
+<span role="status" id="saveStatus"></span>
+<style>
+  .disk,
+  .check {
+    transform-origin: center;
+  }
+  .check {
+    stroke: var(--color-success);
+  }
+  #saveRecipe:not([data-saved]) .check,
+  #saveRecipe[data-saved] .disk {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .disk,
+    .check {
+      transition:
+        opacity 160ms ease,
+        transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+  #saveRecipe[data-saved] + #saveStatus {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #saveRecipe:not([data-saved]) + #saveStatus:not(:empty) {
+    position: absolute;
+    z-index: 2;
+    right: 12px;
+    top: 54px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    pointer-events: none;
+  }
+</style>

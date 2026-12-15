@@ -1,0 +1,47 @@
+{
+  "name": "cafe-na-medida",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.27.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "pnpm run check:types",
+    "astro": "astro",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:types": "astro check && tsc -p tsconfig.worker.json",
+    "check:size": "node scripts/check-source-size.mjs",
+    "quality": "pnpm run check:size && pnpm run lint && pnpm run check:design && pnpm run check:duplicates && pnpm run test:quality && pnpm run format:check && pnpm run check:types",
+    "check:design": "node scripts/check-design-system.mjs",
+    "check:duplicates": "node scripts/check-duplicates.mjs",
+    "test:quality": "node --test scripts/tests/*.test.mjs",
+    "audit:dependencies": "pnpm audit --audit-level=low",
+    "check:secrets": "secretlint --secretlintignore .gitignore \"**/*\""
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/baloo-2": "5.3.1",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "astro": "7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3",
+    "@eslint/js": "9.39.5",
+    "eslint": "10.11.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-astro": "1.4.0",
+    "globals": "17.12.0",
+    "prettier": "3.9.9",
+    "prettier-plugin-astro": "0.14.1",
+    "secretlint": "14.1.0",
+    "typescript-eslint": "8.71.0"
+  },
+  "engines": {
+    "node": ">=24.12.0"
+  }
+}

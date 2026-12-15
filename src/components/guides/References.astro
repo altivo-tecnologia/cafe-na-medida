@@ -1,0 +1,97 @@
+---
+import { grinderSource, type Method } from '../../utils/coffee';
+interface Props {
+  method: Method;
+}
+const { method: m } = Astro.props;
+const moka = m.slug === 'moka';
+---
+
+<section class="sources">
+  <h2 id="referencias">Referências</h2>
+  <p>
+    Os cliques são pontos de partida. O grão, a torra e a calibração do moedor podem mudar o
+    resultado.
+  </p>
+  <ul>
+    <li>
+      <a href={grinderSource}> Relatos de uso do iCoffee C3 no r/cafebrasil </a>
+    </li>
+    <li>
+      <a href={m.source}>Experiências com {m.name} no r/cafebrasil</a>
+    </li>
+    {
+      m.slug === 'melitta' && (
+        <>
+          <li>
+            <a href="https://www.reddit.com/r/cafebrasil/comments/1ocf895/">
+              Melitta com pré-infusão e dois despejos
+            </a>
+          </li>
+          <li>
+            <a href="https://www.reddit.com/r/cafebrasil/comments/1s0liyr/">
+              Tempo de hidratação no Melitta
+            </a>
+          </li>
+        </>
+      )
+    }
+    {
+      m.slug === 'v60' && (
+        <>
+          <li>
+            <a href="https://www.reddit.com/r/pourover/comments/z25pg2/anyone_try_hoffmans_better_1_cup_v60_technique/">
+              Experiências com a técnica de uma xícara de James Hoffmann
+            </a>
+          </li>
+          <li>
+            <a href="https://www.reddit.com/r/JamesHoffmann/comments/1oseons/">
+              Proporções e intervalos dos cinco despejos
+            </a>
+          </li>
+        </>
+      )
+    }
+    {
+      moka && (
+        <>
+          <li>
+            <a href="https://www.bialetti.com/media/manual/caffettiere/Moka_Express_ed_01_2021_0103102.pdf">
+              Manual da Moka Express com volumes por tamanho (PDF)
+            </a>
+          </li>
+          <li>
+            <a href="https://fuzzcafesespeciais.com.br/wp-content/uploads/2025/03/O-Livro-de-Receitas-da-Fuzz_versao2.0.pdf#page=18">
+              Diluição após a extração na Moka, por Fuzz Cafés Especiais
+            </a>
+          </li>
+          <li>
+            <a href="https://chronic.ch/en/blogs/learn/moka-pot-operation">
+              Doses por tamanho da cafeteira na Chronic
+            </a>
+          </li>
+          <li>
+            <a href="https://brew-ratio.tilraunlab.com/moka-pot-ratio">
+              Faixas de dose e rendimento no Brew Ratio
+            </a>
+          </li>
+          <li>
+            <a href="https://www.reddit.com/r/mokapot/comments/uqeecy/">
+              Medições de cestos no r/mokapot
+            </a>
+          </li>
+          <li>
+            <a href="https://www.reddit.com/r/mokapot/comments/1wt3wkt/">
+              Relatos sobre a Moka de 12 xícaras
+            </a>
+          </li>
+          <li>
+            <a href="https://www.reddit.com/r/mokapot/comments/1k6zv3v/">
+              Relatos sobre a Moka de 18 xícaras
+            </a>
+          </li>
+        </>
+      )
+    }
+  </ul>
+</section>

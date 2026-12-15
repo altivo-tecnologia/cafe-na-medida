@@ -1,0 +1,137 @@
+#batch:not(:empty) {
+  margin-right: 10px;
+}
+.brew-settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  --card-pad: 6px;
+  gap: clamp(6px, 2vw, 10px);
+  margin: 10px 0 12px;
+  line-height: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-caption);
+}
+.brew-settings > div {
+  padding-block: var(--card-pad);
+}
+@media (max-width: 380px) {
+  .brew-settings {
+    --card-pad: 4px;
+    font-size: 12px;
+  }
+}
+.brew-settings strong,
+#brew .size-select select {
+  display: block;
+  color: var(--color-ink);
+  font: 750 clamp(17px, 5.3vw, 22px)/26px var(--font-display);
+  font-variant-numeric: tabular-nums;
+  height: 26px;
+}
+.brew-pours {
+  position: relative;
+}
+#brew .size-select {
+  position: static;
+}
+#brew .size-select select {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  padding: 0 16px 18px 0;
+  background: transparent;
+  border: 0;
+  text-align: center;
+  text-align-last: center;
+  color: var(--color-sea);
+  border-radius: 14px;
+}
+#brew .size-select .chevron {
+  right: auto;
+  left: calc(50% + 3px);
+  top: calc(var(--card-pad) + 13px);
+  width: 16px;
+  color: var(--color-sea);
+}
+.brew-pours label {
+  pointer-events: none;
+}
+.brew-pours:has(select:enabled:is(:hover, :focus-visible)) {
+  background: var(--color-select-hover);
+  border-color: var(--color-sea);
+}
+.brew-pours:has(select:disabled) .chevron {
+  visibility: hidden;
+}
+#brew .size-select select:disabled {
+  padding-right: 0;
+  color: var(--color-ink);
+  opacity: 1;
+}
+.brew-pours .size-select {
+  height: 26px;
+}
+.brew-settings + #stage {
+  margin-top: 0;
+}
+#end-brew {
+  width: min(380px, 90vw);
+}
+#end-detail {
+  margin: 8px 0 20px;
+}
+#end-brew .controls {
+  grid-template-columns: 1.45fr 1fr;
+}
+#confirm-end {
+  border: 2px solid var(--color-edge);
+  border-radius: 30px;
+  background: var(--color-cream);
+  font-weight: 700;
+}
+#confirm-end:hover {
+  background: var(--color-wait-surface);
+}
+
+/* Moldura do preparo. A animação e os arcos continuam sob controle do timer. */
+#stage,
+.brew-settings > div {
+  background: var(--color-paper);
+  border: 2px solid var(--color-edge);
+  border-radius: 16px;
+}
+#stage {
+  --signal: var(--color-sea);
+}
+#stage[data-kind='pour'] {
+  background: var(--color-pour-surface);
+  --signal: var(--pour);
+}
+#stage:is([data-kind='wait'], [data-kind='drain'], [data-kind='paused']) {
+  background: var(--color-wait-surface);
+  --signal: var(--wait);
+}
+#phase,
+#instruction {
+  color: var(--signal);
+}
+#phase::after {
+  content: '';
+  width: 80%;
+  max-width: 270px;
+  display: block;
+  height: 7px;
+  margin: 6px auto 12px;
+  border-radius: 6px;
+  background: linear-gradient(
+    to right,
+    var(--signal) calc(100% * var(--done) / var(--pours)),
+    var(--color-progress) 0
+  );
+  mask: linear-gradient(to right, var(--color-black) calc(100% - 4px), transparent 0) 2px 0 /
+    calc(100% / var(--pours)) 100%;
+}
+.dial-key {
+  margin-top: 9px;
+}

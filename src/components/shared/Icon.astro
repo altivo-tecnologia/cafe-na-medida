@@ -1,0 +1,21 @@
+---
+const paths = [
+  'M4 7H36L26 30H14ZM7 34H33M17 30V34M23 30V34M13 12L17 25M20 12V25M27 12L23 25M35 10C43 10 38 21 30 21',
+  'M3 8H37L23 30H17ZM5 32H35M9 8Q17 15 16 24M18 8Q26 15 21 27M28 8Q33 12 26 21M33 14Q42 12 36 20L28 23',
+  'M8 9H28L25 22H12L8 9L4 6H10L17 4H21L28 9M18 4V2H21V4M28 11H34Q37 11 36 15L33 23H30L32 15H27M12 22H25V25H12ZM12 25L8 37H29L25 25M14 9L16 22M22 9L21 22M16 25L14 37M21 25L23 37M25 30H26',
+];
+---
+
+<svg
+  viewBox="0 0 40 40"
+  width="36"
+  height="36"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d={paths[Astro.props.i]}></path>
+</svg>

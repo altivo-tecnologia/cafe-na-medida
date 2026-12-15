@@ -1,0 +1,228 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RecipeSelect from '../components/shared/RecipeSelect.astro';
+import SaveRecipe from '../components/calculator/SaveRecipe.astro';
+import Brew from '../components/brew/Brew.astro';
+import Icon from '../components/shared/Icon.astro';
+import InfoIcon from '../components/shared/InfoIcon.astro';
+import Chevron from '../components/shared/Chevron.astro';
+import { methods, mokaSizes } from '../utils/coffee';
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="Calculadora de café e água"
+  description="Calcule quantos gramas de café usar para a quantidade de água que você tem. Veja a moagem recomendada para Melitta, V60 e Moka."
+>
+  <h1>Calculadora de café</h1>
+  <p class="lead">Escolha o método e ajuste as medidas para descobrir quanto café usar.</p>
+  <div class="calculator">
+    <section aria-label="Ajustes da receita">
+      <fieldset>
+        <legend>Método de preparo</legend>
+        <div class="methods">
+          {
+            methods.map((m, i) => (
+              <label>
+                <input type="radio" name="method" value={i} checked={i === 0} />
+                <Icon i={i} />
+                {m.name}
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <div id="waterGroup" class="water-group">
+        <div class="row">
+          <label for="water">Quantidade de água</label>
+        </div>
+        <div class="stepper">
+          <button id="less" aria-label="Diminuir 50 ml"> − </button>
+          <div>
+            <input
+              id="water"
+              inputmode="numeric"
+              value="300"
+              aria-describedby="error"
+              autocomplete="off"
+              size="4"
+            />{' '}
+            ml
+          </div>
+          <button id="more" aria-label="Aumentar 50 ml"> + </button>
+        </div>
+        <small id="error" role="alert" hidden> Informe um número inteiro de 1 a 9999 ml. </small>
+      </div>
+      <div id="mokaSize" inert>
+        <label for="cups">Tamanho da sua Moka</label>
+        <RecipeSelect
+          id="cups"
+          selected={3}
+          options={mokaSizes.map(({ cups }) => ({
+            value: cups,
+            text: cups + (cups === 1 ? ' xícara' : ' xícaras'),
+          }))}
+        />
+      </div>
+      <div id="intensity" class="intensity-controls">
+        <div class="row">
+          <label id="ratioLabel" for="ratio"> Intensidade do café </label>
+          <strong id="ratioValue">1:15</strong>
+        </div>
+        <div class="strength">
+          <input
+            id="ratio"
+            type="range"
+            min="8"
+            max="22"
+            step="0.5"
+            value="15"
+            aria-describedby="ends"
+          />
+          <svg class="coffee-cup" viewBox="0 0 44 44" aria-hidden="true">
+            <g stroke="var(--color-ink)" stroke-width="2" stroke-linejoin="round">
+              <path d="M32 16h5a6 6 0 0 1 0 12h-5v-4h5a2 2 0 0 0 0-4h-5Z" fill="#ffcf53"></path>
+              <circle cx="19" cy="22" r="17" fill="#ffcf53"></circle>
+              <circle cx="19" cy="22" r="14" fill="var(--color-cream)" stroke="none"></circle>
+              <circle cx="19" cy="22" r="12" fill="currentColor" stroke-width="1.5"></circle>
+            </g>
+            <path
+              d="M11 21q.5-5 6-7"
+              stroke="#fff1c9"
+              stroke-width="2.3"
+              stroke-linecap="round"
+              fill="none"></path>
+            <circle cx="25" cy="26" r="1.5" fill="#ffdb98"></circle>
+            <circle cx="21" cy="29" r="1" fill="#ffdb98"></circle>
+          </svg>
+        </div>
+        <div class="ends" id="ends">
+          <span id="strongEnd">Mais forte</span>
+          <button type="button" id="defaultRatio" hidden>Restaurar padrão</button>
+          <span>Mais suave</span>
+        </div>
+      </div>
+    </section>
+    <aside style="position: relative">
+      <SaveRecipe />
+      <div class="result">
+        <div>
+          <span class="kicker" id="kicker"> Sua receita </span>
+          <button class="kicker" id="doseInfo" popovertarget="doseTip" hidden>
+            Dose sugerida <InfoIcon />
+          </button>
+          <div id="doseTip" popover aria-labelledby="doseTitle">
+            <div class="brew-head">
+              <strong id="doseTitle">Quanto café cabe no cesto?</strong>
+              <button
+                class="icon"
+                popovertarget="doseTip"
+                popovertargetaction="hide"
+                aria-label="Fechar dica da dose">×</button
+              >
+            </div>
+            <p>
+              Para este tamanho, a faixa estimada é de <b id="doseRange"></b>. O peso varia com a
+              torra e a moagem.
+            </p>
+            <p>
+              Encha o cesto até a borda e nivele sem apertar. Se encher antes da dose sugerida, pare
+              por aí.
+            </p>
+          </div>
+          <div class="amount" aria-live="polite">
+            <span id="grams">20</span> g
+          </div>
+          <div class="recipe-summary" aria-live="polite" aria-atomic="true">
+            <div id="summary">de café para 300 ml de água</div>
+            <div id="dilution" hidden></div>
+          </div>
+        </div>
+      </div>
+      <div class="details">
+        <div>
+          <button
+            class="info"
+            popovertarget="grinder"
+            aria-label="Moagem sugerida e regulagem do iCoffee C3"
+          >
+            Moagem sugerida{' '}
+            <InfoIcon />
+          </button>
+          <b id="setting">{methods[0].grind}</b>
+        </div>
+        <div>
+          <span id="timeLabel">Tempo sugerido</span>
+          <b id="time">3 a 4 min</b>
+        </div>
+      </div>
+      <div id="grinder" popover>
+        <div class="brew-head">
+          <strong id="clicks"></strong>
+          <button
+            popovertarget="grinder"
+            popovertargetaction="hide"
+            class="icon"
+            aria-label="Fechar dica"
+          >
+            ×
+          </button>
+        </div>
+        <p>Conte os cliques ao abrir a partir do zero, sem forçar o ajuste.</p>
+        <p id="tip"></p>
+      </div>
+      <button id="open-brew" class="primary">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="14" r="8"></circle>
+          <path d="M9 2h6m-3 0v4m0 8 4-4m2-2 2-2"></path>
+        </svg>
+        <span>Preparo guiado</span>
+      </button>
+      <a class="primary" id="moka-guide" href={base + 'guias/moka/'} hidden>
+        Ver preparo da Moka <Chevron />
+      </a>
+      <small id="minimum" hidden> O preparo guiado precisa de pelo menos 5 ml. </small>
+    </aside>
+  </div>
+  <Brew />
+  <section id="guias" class="info-card">
+    <h2>Guias de preparo</h2>
+    {
+      methods.map((m, i) => (
+        <a href={base + 'guias/' + m.slug + '/'}>
+          <Icon i={i} />
+          {m.title}
+          <small>
+            {m.grind} · {m.clicks} cliques
+          </small>
+          <Chevron />
+        </a>
+      ))
+    }
+  </section>
+  <article class="info-card">
+    <h2>Como calcular a quantidade de café?</h2>
+    <p>
+      Para os coados, divida a quantidade de água em ml pelo segundo número da proporção. Para um
+      coado na proporção 1:15, use 1 g de café a cada 15 ml de água. Assim, 300 ml pedem 20 g de
+      café e 500 ml pedem cerca de 33,3 g.
+    </p>
+    <p>
+      Meça a água antes do preparo. Parte dela fica no pó. No Melitta e no V60, a moagem influencia
+      a extração. Na Moka, escolha o tamanho em xícaras para consultar a dose e o rendimento
+      estimados. Experimente mudar uma coisa por vez.
+    </p>
+  </article>
+  <noscript>Ative o JavaScript para ajustar a receita na calculadora.</noscript>
+</Layout>
+<script>
+  import '../components/calculator/calculator';
+</script>

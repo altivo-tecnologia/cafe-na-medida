@@ -1,0 +1,414 @@
+.journal {
+  --inset: clamp(16px, 3vw, 34px);
+  --rule: 1px dashed var(--color-rule);
+  .guide-menu,
+  .tabs,
+  .return,
+  .post-end,
+  .post-end a {
+    display: flex;
+    align-items: center;
+  }
+  .guide-menu,
+  .post-end {
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .guide-menu {
+    margin-bottom: 16px;
+  }
+  & a:not(.action) {
+    color: var(--color-sea);
+    font-weight: 700;
+    text-underline-offset: 3px;
+  }
+  & a:not(.action):hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
+  }
+  .return,
+  .tabs a,
+  .post-end a,
+  .index a {
+    text-decoration: none;
+  }
+  .return,
+  .post-end a {
+    gap: 4px;
+    min-height: 40px;
+  }
+  .tabs {
+    gap: 6px;
+  }
+  .tabs a {
+    text-align: center;
+    min-width: 76px;
+    padding: 9px 16px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+  }
+  & .tabs [aria-current] {
+    background: var(--color-selected);
+    color: var(--color-selected-ink);
+    border-color: var(--color-sea);
+    box-shadow: 0 3px var(--color-sea);
+  }
+  & .tabs a:not([aria-current]) {
+    color: var(--color-ink);
+    background: var(--color-cream);
+    border-color: var(--color-edge);
+    box-shadow: 0 3px var(--color-edge);
+  }
+  & .tabs a:is(:hover, :focus-visible) {
+    text-decoration: none;
+    color: var(--color-sea);
+    border-color: var(--color-sea);
+    box-shadow: 0 3px var(--color-sea);
+  }
+  & .tabs a:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px var(--color-sea);
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--color-journal);
+    border: 2px solid var(--color-edge);
+    border-radius: 20px;
+    box-shadow: var(--shadow-key);
+  }
+  .intro,
+  .post {
+    padding: var(--inset);
+  }
+  .intro {
+    padding-block: 18px 0;
+  }
+  .headline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .headline svg {
+    width: 29%;
+    max-width: 162px;
+    height: auto;
+    flex: none;
+  }
+  .edition {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--color-edition);
+  }
+  h1 {
+    font-size: clamp(32px, 4.4vw, 48px);
+    line-height: 1.02;
+    text-wrap: balance;
+    margin: 8px 0;
+  }
+  .intro p {
+    margin: 10px 0 0;
+    font-size: clamp(16px, 1.6vw, 18px);
+    line-height: 1.55;
+  }
+  aside.support {
+    display: block;
+    grid-row: auto;
+    align-self: start;
+    background: none;
+    outline: none;
+    border: 0;
+    box-shadow: none;
+    padding: 0 var(--inset);
+    margin-top: 20px;
+    text-align: left;
+  }
+  .recipe {
+    border: 2px solid var(--color-edge);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--color-cream);
+    box-shadow: 0 3px var(--color-edge);
+  }
+  .recipe h2,
+  .index h2 {
+    font-size: 23px;
+    line-height: 1.1;
+    margin: 0;
+  }
+  .recipe h2 {
+    color: var(--color-white);
+    background: var(--color-sea);
+    border-bottom: 2px solid var(--color-edge);
+    padding: 12px 16px;
+  }
+  dl {
+    margin: 8px 16px 12px;
+  }
+  dl div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 0;
+    font-size: 15px;
+  }
+  dl div + div {
+    border-top: var(--rule);
+  }
+  dd {
+    font-weight: 800;
+    margin: 0;
+    text-align: right;
+  }
+  .recipe .action {
+    display: flex;
+    text-align: center;
+    font-size: 15px;
+    padding: 11px 6px;
+    width: calc(100% - 28px);
+    margin: 0 14px 20px;
+  }
+  .index {
+    display: none;
+  }
+  .post {
+    color: var(--color-copy);
+    line-height: 1.65;
+    min-width: 0;
+    padding-top: 26px;
+  }
+  .post h2 {
+    margin: 30px 0 14px;
+    font-size: clamp(26px, 3vw, 32px);
+    scroll-margin-top: 18px;
+  }
+  .post > h2:first-child {
+    margin-top: 0;
+  }
+  .steps {
+    counter-reset: steps;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .steps li {
+    position: relative;
+    padding-left: 50px;
+    counter-increment: steps;
+    margin: 0;
+  }
+  .steps li + li {
+    border-top: var(--rule);
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+  .steps li::before {
+    content: counter(steps);
+    position: absolute;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: var(--color-stepper);
+    border: 2px solid var(--color-edge);
+    border-radius: 50%;
+    box-shadow: 0 2px var(--color-edge);
+    font: 800 20px/1 var(--font-display);
+  }
+  .steps h3 {
+    font: 750 22px/1.25 var(--font-display);
+    margin: 0 0 4px;
+    color: var(--color-ink);
+  }
+  .steps p {
+    margin: 0;
+  }
+  table {
+    border-spacing: 0;
+    width: 100%;
+    table-layout: fixed;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th,
+  td {
+    padding: 10px 6px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  thead {
+    background: var(--color-table-head);
+    color: var(--color-ink);
+  }
+  tbody tr:nth-child(even) {
+    background: var(--color-table-row);
+  }
+  .note,
+  .sources {
+    font-size: 15px;
+  }
+  .note {
+    margin-top: 12px;
+  }
+  .sources {
+    margin-top: 30px;
+    border-top: var(--rule);
+  }
+  .sources h2 {
+    margin-top: 22px;
+  }
+  .sources ul {
+    padding-left: 19px;
+  }
+  .sources li {
+    margin-bottom: 8px;
+  }
+  .post-end {
+    border-top: var(--rule);
+    margin-top: 24px;
+    padding-top: 12px;
+    font-size: 14px;
+  }
+  @media (max-width: 559px) {
+    .guide-menu {
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .return {
+      min-height: 44px;
+      font-size: 15px;
+    }
+    .tabs {
+      width: 100%;
+      gap: 8px;
+    }
+    .tabs a {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      padding: 8px 4px;
+      font-size: 15px;
+    }
+    .edition {
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
+    .steps li {
+      padding-left: 41px;
+    }
+    .steps li::before {
+      width: 26px;
+      height: 26px;
+      font-size: 17px;
+    }
+    .steps h3 {
+      font-size: 20px;
+    }
+    th,
+    td {
+      padding: 9px 2px;
+      font-size: 14px;
+    }
+    .post-end {
+      gap: 2px;
+      font-size: 13px;
+    }
+    .recipe h2 {
+      padding: 9px 14px;
+      font-size: 21px;
+    }
+    dl div {
+      font-size: 14px;
+      padding: 5px 0;
+    }
+  }
+  @media (max-width: 360px) {
+    .headline svg {
+      width: 25%;
+    }
+    h1 {
+      font-size: 27px;
+    }
+    .edition {
+      letter-spacing: 0;
+    }
+  }
+  @media (min-width: 820px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr) 30%;
+      column-gap: 28px;
+      background: none;
+      box-shadow: none;
+      border: 0;
+      border-radius: 0;
+      position: relative;
+    }
+    .columns::before {
+      content: '';
+      position: absolute;
+      inset: 0 calc(30% + 28px) 0 0;
+      pointer-events: none;
+      background: var(--color-journal);
+      border-radius: 20px;
+      border: 2px solid var(--color-edge);
+      box-shadow: var(--shadow-key);
+    }
+    .intro,
+    .post {
+      position: relative;
+      grid-column: 1;
+    }
+    .intro p {
+      margin: 8px 0 0;
+      border-bottom: var(--rule);
+      padding-bottom: 22px;
+    }
+    aside.support {
+      grid-column: 2;
+      grid-row: 1/3;
+      padding: 0;
+      margin: 0;
+      position: sticky;
+      top: 20px;
+    }
+    .index {
+      display: block;
+      margin: 26px 0 0;
+      padding: 20px;
+      background: var(--color-cream);
+      border: 2px solid var(--color-edge);
+      border-radius: 14px;
+      box-shadow: 0 3px var(--color-edge);
+    }
+    .index ol {
+      padding: 0;
+      margin: 10px 0 0;
+      list-style: decimal-leading-zero inside;
+    }
+    .index li {
+      border-top: var(--rule);
+      color: var(--color-index);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .index a {
+      display: inline-block;
+      padding: 10px 0 10px 4px;
+      font-size: 15px;
+    }
+  }
+  @media (max-height: 730px) {
+    aside.support {
+      position: static;
+    }
+  }
+}

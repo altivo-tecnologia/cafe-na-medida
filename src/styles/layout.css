@@ -1,0 +1,134 @@
+@media (min-width: 560px) {
+  nav a span,
+  #guias small {
+    display: block;
+  }
+  nav a span {
+    white-space: pre;
+  }
+  nav,
+  main {
+    width: min(100% - 72px, 990px);
+  }
+  .brand {
+    font-size: 25px;
+  }
+  .methods {
+    gap: 10px;
+  }
+  #guias small {
+    margin-left: auto;
+  }
+  #guias .chevron {
+    margin-left: 12px;
+  }
+}
+@media (min-width: 820px) {
+  nav {
+    height: 84px;
+  }
+  main {
+    padding-top: 48px;
+  }
+  .lead {
+    font-size: 18px;
+    margin: 13px 0 36px;
+  }
+  .calculator {
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(34px, 6vw, 82px);
+  }
+  .calculator section {
+    display: grid;
+    gap: 24px;
+  }
+  .methods label {
+    padding: 14px 0;
+  }
+  aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    padding: 32px;
+  }
+  .result {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-around;
+  }
+  .amount {
+    font-size: clamp(60px, 6.5vw, 84px);
+  }
+  #summary {
+    font-size: 17px;
+  }
+  .details {
+    margin: 14px 0 24px;
+    padding-top: 20px;
+    font-size: 14px;
+  }
+  .details b {
+    font-size: 18px;
+  }
+}
+@supports (field-sizing: content) {
+  #water {
+    field-sizing: content;
+    min-width: 0.7em;
+    width: auto;
+  }
+}
+@media (max-width: 819px) {
+  .lead {
+    margin-bottom: 18px;
+  }
+  .calculator {
+    gap: 19px;
+  }
+  #summary {
+    text-wrap: balance;
+  }
+  .details {
+    margin: 12px 0;
+    padding-top: 12px;
+  }
+}
+.water-group {
+  display: grid;
+  gap: 24px;
+}
+.primary {
+  text-decoration: none;
+  display: flex;
+  text-align: center;
+}
+.info,
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  gap: 4px;
+  padding: 0;
+}
+.info {
+  min-height: 36px;
+  margin: -9px 0;
+  flex-wrap: wrap;
+}
+.info svg {
+  flex: none;
+}
+.icon {
+  font-size: 26px;
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+.info:hover,
+.icon:hover {
+  color: var(--color-icon-hover);
+}

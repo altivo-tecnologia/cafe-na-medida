@@ -1,0 +1,76 @@
+main > .info-card {
+  margin-top: 28px;
+}
+.info-card {
+  padding: clamp(16px, 3vw, 30px);
+  background: var(--color-cream);
+  border: 2px solid var(--color-edge);
+  border-radius: 22px;
+  box-shadow: var(--shadow-key);
+}
+.info-card h2 {
+  line-height: 1.12;
+  margin-bottom: 14px;
+}
+.info-card p:last-child {
+  margin-bottom: 0;
+}
+#guias {
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-bottom: 10px;
+  scroll-margin-top: 16px;
+}
+#guias h2 {
+  margin-bottom: 4px;
+}
+#guias a {
+  gap: clamp(8px, 2vw, 16px);
+  padding: 14px 0;
+}
+#guias a:is(:hover, :focus-visible) .chevron {
+  color: var(--color-sea);
+  transform: translateX(3px);
+}
+@media (max-width: 819px) {
+  .calculator section {
+    gap: 20px;
+  }
+  .calculator {
+    gap: 28px;
+  }
+  .calculator fieldset {
+    padding-bottom: 4px;
+  }
+}
+@media (max-width: 559px) {
+  main {
+    padding-top: 20px;
+  }
+  .lead {
+    margin-bottom: 22px;
+  }
+  .methods label {
+    padding-block: 8px;
+  }
+  .water-group,
+  #mokaSize {
+    gap: 10px;
+  }
+  .stepper {
+    margin-top: 0;
+  }
+  .strength {
+    margin-block: -7px;
+  }
+  .details {
+    margin-block: 12px 16px;
+    padding-top: 12px;
+  }
+  .amount {
+    margin-top: 6px;
+    font-size: clamp(44px, 13vw, 56px);
+  }
+  aside {
+    padding: 16px 12px 14px;
+  }
+}

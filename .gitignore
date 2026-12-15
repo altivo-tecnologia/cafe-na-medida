@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.astro/
+.env*
+
+# Ferramentas locais
+.impeccable/
+.serena/
+.agents/
+.codex/
+.vscode/
+.idea/
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# Credenciais e configurações privadas
+.aws/
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx

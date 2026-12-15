@@ -1,0 +1,120 @@
+---
+import { pourOptions } from '../../utils/brew';
+import RecipeSelect from '../shared/RecipeSelect.astro';
+import Barista from './Barista.astro';
+---
+
+<dialog id="brew" aria-labelledby="brew-title">
+  <div class="brew-head">
+    <h2 id="brew-title">Preparo guiado</h2>
+    <span id="batch"></span>
+    <label class="card-action">
+      <input id="sound" type="checkbox" role="switch" checked aria-label="Avisos sonoros" />
+      <svg
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none"
+      >
+        <path d="M3 9h4l5-4v14l-5-4H3z"></path>
+        <path class="waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"></path>
+        <path class="mute" d="m16 9 6 6m0-6-6 6"></path>
+      </svg>
+    </label>
+    <button class="card-action" id="close-brew" aria-label="Fechar preparo">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M6 6l12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="brew-settings">
+    <div><strong id="brew-coffee"></strong>Café</div>
+    <div><strong id="brew-water"></strong>Água</div>
+    <div class="brew-pours">
+      <RecipeSelect
+        id="pours"
+        label="Quantidade de despejos"
+        options={pourOptions.map((value) => ({ value, text: String(value) }))}
+      />
+      <label for="pours">Despejos</label>
+    </div>
+  </div>
+  <div id="stage">
+    <div class="kicker" id="phase"></div>
+    <div class="timer-display">
+      <svg class="dial" viewBox="0 0 280 280" aria-hidden="true">
+        <circle cx="140" cy="140" r="131" fill="#fffaf0"></circle>
+        <g id="arcs" transform="rotate(-90 140 140)" fill="none" stroke-width="12"></g>
+        {
+          Array.from({ length: 60 }, (_, i) => (
+            <path
+              transform={`rotate(${6 * i} 140 140)`}
+              d={i % 5 === 0 ? 'M140 27v7' : 'M140 27v3'}
+              stroke="#74543c"
+              stroke-width={i % 5 === 0 ? 2 : 1}
+              opacity={i % 5 === 0 ? 0.85 : 0.45}
+            />
+          ))
+        }
+        <g id="hand">
+          <circle cx="140" cy="14" r="9" fill="#352219" stroke="#fffaf0" stroke-width="3"></circle>
+        </g>
+      </svg>
+      <Barista />
+      <div id="countdown" role="timer"></div>
+    </div>
+    <div class="dial-key">
+      <span>Despejo</span>
+      <span>Espera</span>
+    </div>
+    <div aria-live="assertive" aria-atomic="true">
+      <h3 id="instruction"></h3>
+      <p id="target"></p>
+    </div>
+  </div>
+  <div class="controls">
+    {
+      ['restart', 'run'].map((id) => (
+        <button id={id} class:list={{ primary: id === 'run' }} autofocus={id === 'run'}>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path />
+          </svg>
+          <span />
+        </button>
+      ))
+    }
+  </div>
+  <p id="audio-warning" role="status" hidden>Som indisponível. Acompanhe os avisos na tela.</p>
+</dialog>
+
+<dialog id="end-brew" aria-labelledby="end-title" aria-describedby="end-detail">
+  <h2 id="end-title">Encerrar o preparo?</h2>
+  <p id="end-detail">Se encerrar agora, você perderá o progresso do cronômetro.</p>
+  <form method="dialog" class="controls">
+    <button value="back" class="primary" autofocus>Voltar ao preparo</button>
+    <button value="end" id="confirm-end">Encerrar</button>
+  </form>
+</dialog>
