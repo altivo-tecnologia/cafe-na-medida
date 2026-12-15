@@ -32,6 +32,24 @@ main > .info-card {
   transform: translateX(3px);
 }
 @media (max-width: 819px) {
+  :root {
+    background: var(--color-awning);
+    scroll-padding-top: calc(124px + env(safe-area-inset-top, 0px));
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--color-paper);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-top: env(safe-area-inset-top, 0px) solid var(--color-awning);
+    pointer-events: none;
+  }
+  header .brand {
+    pointer-events: auto;
+  }
   .calculator section {
     gap: 20px;
   }
@@ -43,9 +61,6 @@ main > .info-card {
   }
 }
 @media (max-width: 559px) {
-  main {
-    padding-top: 20px;
-  }
   .lead {
     margin-bottom: 22px;
   }

@@ -1,5 +1,4 @@
 :root {
-  --color-sign: #91461e;
   --color-paper: #fff0c9;
   --color-ink: #492615;
   --color-edge: #683413;
@@ -15,6 +14,7 @@
   --color-action-edge-hover: #68341366;
   --color-action-hover: #6834131c;
   --color-action-rest: #6834130d;
+  --color-awning: #118079;
   --color-awning-shadow: #68341338;
   --color-backdrop: #25160dc2;
   --color-black: #000000;

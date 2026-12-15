@@ -3,31 +3,6 @@ header {
   --awning: clamp(23px, 3vw, 36px);
   --clearance: 9px;
   border: 0;
-  border-top: env(safe-area-inset-top, 0px) solid var(--color-sign);
-}
-/* O Safari pode informar inset zero e usar o fundo da página ou uma faixa fixa. */
-@supports (-webkit-touch-callout: none) {
-  :root {
-    --sign-inset: max(6px, env(safe-area-inset-top, 0px));
-    background: var(--color-sign);
-    scroll-padding-top: var(--sign-inset);
-  }
-  body {
-    min-height: 100dvh;
-    background: var(--color-paper);
-  }
-  header {
-    border-top-width: var(--sign-inset);
-  }
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0 0 auto;
-    height: var(--sign-inset);
-    background: var(--color-sign);
-    z-index: 2;
-    pointer-events: none;
-  }
 }
 header::before {
   content: '';
