@@ -4,7 +4,7 @@ header {
   --clearance: 9px;
   border: 0;
 }
-header::before {
+.facade::before {
   content: '';
   display: block;
   position: relative;

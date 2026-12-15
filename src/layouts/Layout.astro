@@ -40,18 +40,47 @@ const imageAlt = 'Café na Medida — Calculadora e preparo guiado para Melitta,
   </head>
   <body>
     <header>
-      <nav>
-        <a class="brand" href={base}>
-          <Letreiro />
-          <span>Café na Medida</span>
-        </a>
-      </nav>
+      <div class="facade">
+        <nav>
+          <a class="brand" href={base}>
+            <Letreiro />
+            <span>Café na Medida</span>
+          </a>
+        </nav>
+      </div>
     </header>
     <main>
       <slot />
     </main>
     <Footer />
     <script>
+      const header = document.querySelector('header')!;
+      const mobile = matchMedia('(max-width: 819px)');
+      let anchor = 0;
+
+      function updateHeader() {
+        const maxScroll = document.documentElement.scrollHeight - innerHeight;
+        const y = Math.max(0, Math.min(scrollY, maxScroll));
+        const hidden = header.hasAttribute('data-retracted');
+        // Ignore pequenas inversões do gesto e o efeito elástico do Safari.
+        anchor = hidden ? Math.max(anchor, y) : Math.min(anchor, y);
+        if (y <= 12 || (hidden && anchor - y >= 12)) {
+          header.removeAttribute('data-retracted');
+        } else if (!hidden && y >= header.offsetHeight && y - anchor >= 16) {
+          header.setAttribute('data-retracted', '');
+        } else return;
+        anchor = y;
+      }
+
+      function syncHeader() {
+        header.removeAttribute('data-retracted');
+        anchor = scrollY;
+        if (mobile.matches) window.addEventListener('scroll', updateHeader, { passive: true });
+        else window.removeEventListener('scroll', updateHeader);
+      }
+      mobile.addEventListener('change', syncHeader);
+      syncHeader();
+
       if (import.meta.env.PROD && 'serviceWorker' in navigator) {
         navigator.serviceWorker
           .register(import.meta.env.BASE_URL + 'sw.js')
